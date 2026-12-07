@@ -1,0 +1,16 @@
+{
+  "trial_id": "single-gem-match-original-t4",
+  "game": "gem-match",
+  "order": [
+    "original"
+  ],
+  "meta": {
+    "provider": "openai",
+    "model": "gpt-4o-mini",
+    "usage": {
+      "input_tokens": 3139268,
+      "output_tokens": 1330
+    },
+    "seconds": 97.7
+  }
+}

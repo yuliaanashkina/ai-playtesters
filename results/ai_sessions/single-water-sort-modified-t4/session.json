@@ -1,0 +1,16 @@
+{
+  "trial_id": "single-water-sort-modified-t4",
+  "game": "water-sort",
+  "order": [
+    "modified"
+  ],
+  "meta": {
+    "provider": "openai",
+    "model": "gpt-4o-mini",
+    "usage": {
+      "input_tokens": 698108,
+      "output_tokens": 350
+    },
+    "seconds": 23.6
+  }
+}

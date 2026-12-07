@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini-Game Playtest</title>
+<style>
+  :root { --bg:#f6f5f1; --card:#fff; --ink:#1d1d1f; --muted:#6b6b70; --line:#e2e0da; --accent:#2f5bea; --accent-ink:#fff; --sel:#e8eefe; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:12px 16px; border-bottom:1px solid var(--line); background:var(--card); display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:17px; margin:0; }
+  header .prog { color:var(--muted); font-size:14px; margin-left:auto; }
+  main { max-width:1060px; margin:0 auto; padding:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:16px; }
+  h2 { margin:0 0 8px; font-size:20px; }
+  p { margin:0 0 10px; }
+  .muted { color:var(--muted); }
+  button { font:inherit; border-radius:8px; border:1px solid var(--line); background:var(--card); padding:9px 16px; cursor:pointer; }
+  button.primary { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); font-weight:600; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  select { font:inherit; padding:8px; border-radius:8px; border:1px solid var(--line); min-width:240px; }
+  .frame-wrap { border:1px solid var(--line); border-radius:10px; overflow:hidden; background:#000; }
+  iframe { display:block; width:100%; height:min(78vh, 820px); border:0; background:#fff; }
+  .bar { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:10px 0 0; }
+  .timer { font-variant-numeric: tabular-nums; color:var(--muted); }
+  .q { margin:16px 0; }
+  .q label.title { display:block; font-weight:600; margin-bottom:6px; }
+  .scale { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .scale button { width:42px; padding:8px 0; }
+  .scale button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .ends { display:flex; justify-content:space-between; max-width:480px; font-size:12px; color:var(--muted); margin-top:3px; }
+  textarea { width:100%; min-height:58px; font:inherit; padding:8px; border-radius:8px; border:1px solid var(--line); }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; }
+  .hidden { display:none !important; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg:#141416; --card:#1e1e21; --ink:#ececf0; --muted:#a0a0a8; --line:#33333a; --accent:#6d8cff; --sel:#25304f; }
+  }
+  :root[data-theme="dark"] { --bg:#141416; --card:#1e1e21; --ink:#ececf0; --muted:#a0a0a8; --line:#33333a; --accent:#6d8cff; --sel:#25304f; }
+</style>
+</head>
+<body>
+<header><h1>Mini-Game Playtest</h1><span class="prog" id="prog"></span></header>
+<main>
+
+  <!-- Step 0: choose participant -->
+  <section class="card" id="s-start">
+    <h2>Welcome</h2>
+    <p>You will play <b>4 short browser games</b>. Each game comes in <b>two versions</b>. Play each version for a few minutes the way you normally would, then answer three quick questions about it.</p>
+    <p class="muted">There are no right answers, and you don't need to finish or win anything. Please don't look up the games, and don't discuss them with other participants until everyone is done.</p>
+    <p><label for="who"><b>Participant</b></label><br><select id="who"></select></p>
+    <div class="bar"><button class="primary" id="btn-begin">Begin</button><span class="muted" id="resume-note"></span></div>
+  </section>
+
+  <!-- Step 1: play -->
+  <section class="card hidden" id="s-play">
+    <h2 id="play-title"></h2>
+    <p class="muted">Click inside the game first so it receives your keyboard. Play for about <b>3 minutes</b> (or longer if you like), then press <b>Done playing</b>.</p>
+    <div class="frame-wrap"><iframe id="game" title="Game"></iframe></div>
+    <div class="bar">
+      <button class="primary" id="btn-done" disabled>Done playing</button>
+      <span class="timer" id="timer">0:00</span>
+      <span class="muted" id="min-note"></span>
+    </div>
+  </section>
+
+  <!-- Step 2: rate -->
+  <section class="card hidden" id="s-rate">
+    <h2 id="rate-title"></h2>
+    <p class="muted">Rate only the version you just played.</p>
+    <div class="q" data-k="engagement">
+      <label class="title">1. How engaging did you find this game?</label>
+      <div class="scale"></div><div class="ends"><span>1 = not at all</span><span>10 = extremely</span></div>
+    </div>
+    <div class="q" data-k="functionality">
+      <label class="title">2. Functionality: weighing its pros and cons (controls, clarity, feedback, bugs), how well does it work?</label>
+      <div class="scale"></div><div class="ends"><span>1 = very poorly</span><span>10 = flawlessly</span></div>
+      <textarea id="procon" placeholder="Optional: pros and cons you noticed"></textarea>
+    </div>
+    <div class="q" data-k="continue_playing">
+      <label class="title">3. How willing are you to continue playing this game?</label>
+      <div class="scale"></div><div class="ends"><span>1 = would stop now</span><span>10 = very eager</span></div>
+    </div>
+    <div class="bar"><button class="primary" id="btn-save" disabled>Save and continue</button></div>
+  </section>
+
+  <!-- Step 3: done -->
+  <section class="card hidden" id="s-end">
+    <h2>All done. Thank you!</h2>
+    <p>Please press <b>Download results</b> and send the file to the person running the study (or let them copy it from this screen).</p>
+    <div class="bar"><button class="primary" id="btn-dl">Download results (.csv)</button><button id="btn-copy">Copy results</button><span class="muted" id="copy-note"></span></div>
+    <div style="margin-top:14px; overflow-x:auto;"><table id="tbl"></table></div>
+  </section>
+
+</main>
+<script src="human_study/assignments.js"></script>
+<script>
+(function () {
+  'use strict';
+  var MIN_SECONDS = (function () { var m = new URLSearchParams(location.search).get('min'); return m === null ? 90 : +m; })(); // 'Done playing' unlocks after this many seconds
+  var KEY = 'abstudy:';
+  var $ = function (id) { return document.getElementById(id); };
+  var store = {
+    get: function (k) { try { return JSON.parse(localStorage.getItem(KEY + k) || 'null'); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch (e) {} }
+  };
+  function clearGameStorage() { // both versions share this origin; wipe saved boards / best scores
+    try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf(KEY) !== 0) localStorage.removeItem(k); }); } catch (e) {}
+    try { sessionStorage.clear(); } catch (e) {}
+  }
+
+  var plan = window.STUDY_PLAN;
+  if (!plan) {
+    $('s-start').innerHTML = '<h2>Setup needed</h2><p>human_study/assignments.js is missing. Run <code>python human_study/make_assignments.py --players ...</code> first.</p>';
+    return;
+  }
+  var pids = Object.keys(plan.players);
+  pids.forEach(function (pid) {
+    var o = document.createElement('option'); o.value = pid; o.textContent = pid + ' - ' + plan.players[pid].name; $('who').appendChild(o);
+  });
+
+  var state = null; // {pid, step, results:[]}, step = index into flattened plays
+  var plays = [];
+  var t0 = 0, tick = null, current = {};
+
+  function show(id) { ['s-start', 's-play', 's-rate', 's-end'].forEach(function (s) { $(s).classList.toggle('hidden', s !== id); }); }
+  function flatten(pid) {
+    var out = [];
+    plan.players[pid].games.forEach(function (g, gi) {
+      g.order.forEach(function (v, vi) { out.push({ game: g.game, title: g.title, version: v, path: g.paths[vi], gi: gi, pos: vi + 1 }); });
+    });
+    return out;
+  }
+  function progress() {
+    $('prog').textContent = state ? (plan.players[state.pid].name + ' · ' + Math.min(state.step + 1, plays.length) + ' / ' + plays.length) : '';
+  }
+
+  $('who').addEventListener('change', function () {
+    var s = store.get('state:' + $('who').value);
+    $('resume-note').textContent = s && s.step > 0 ? 'Saved progress found - Begin will resume where you left off.' : '';
+  });
+  $('who').dispatchEvent(new Event('change'));
+
+  $('btn-begin').addEventListener('click', function () {
+    var pid = $('who').value;
+    state = store.get('state:' + pid) || { pid: pid, step: 0, results: [] };
+    plays = flatten(pid);
+    next();
+  });
+
+  function next() {
+    store.set('state:' + state.pid, state);
+    progress();
+    if (state.step >= plays.length) return finish();
+    var p = plays[state.step];
+    clearGameStorage();
+    $('play-title').textContent = 'Game ' + (p.gi + 1) + ' of 4: ' + p.title + ' - Version ' + p.pos;
+    $('game').src = p.path + '?t=' + Date.now();
+    show('s-play');
+    window.scrollTo(0, 0);
+    t0 = Date.now();
+    $('btn-done').disabled = true;
+    $('min-note').textContent = '(available after ' + MIN_SECONDS + ' s)';
+    clearInterval(tick);
+    tick = setInterval(function () {
+      var s = Math.floor((Date.now() - t0) / 1000);
+      $('timer').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+      if (s >= MIN_SECONDS && $('btn-done').disabled) { $('btn-done').disabled = false; $('min-note').textContent = ''; }
+    }, 500);
+  }
+  $('game').addEventListener('load', function () { try { $('game').contentWindow.focus(); } catch (e) {} });
+
+  // rating widgets
+  document.querySelectorAll('.q').forEach(function (q) {
+    var sc = q.querySelector('.scale');
+    for (var i = 1; i <= 10; i++) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = i; b.dataset.v = i;
+      b.addEventListener('click', function (e) {
+        sc.querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); });
+        e.target.classList.add('on'); current[q.dataset.k] = +e.target.dataset.v;
+        $('btn-save').disabled = !(current.engagement && current.functionality && current.continue_playing);
+      });
+      sc.appendChild(b);
+    }
+  });
+
+  $('btn-done').addEventListener('click', function () {
+    clearInterval(tick);
+    var p = plays[state.step];
+    current = { seconds: Math.round((Date.now() - t0) / 1000) };
+    document.querySelectorAll('.scale button').forEach(function (x) { x.classList.remove('on'); });
+    $('procon').value = '';
+    $('btn-save').disabled = true;
+    $('rate-title').textContent = 'Rate: ' + p.title + ' - Version ' + p.pos;
+    $('game').src = 'about:blank';
+    show('s-rate');
+    window.scrollTo(0, 0);
+  });
+
+  $('btn-save').addEventListener('click', function () {
+    var p = plays[state.step];
+    state.results.push({ player_id: state.pid, player_name: plan.players[state.pid].name, game: p.game, version: p.version,
+      position: p.pos, engagement: current.engagement, functionality: current.functionality,
+      continue_playing: current.continue_playing, play_seconds: current.seconds, comment: $('procon').value.trim(),
+      saved_at: new Date().toISOString() });
+    state.step++;
+    next();
+  });
+
+  var COLS = ['player_id', 'player_name', 'game', 'version', 'position', 'engagement', 'functionality', 'continue_playing', 'play_seconds', 'comment', 'saved_at'];
+  function csv() {
+    var esc = function (v) { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    return [COLS.join(',')].concat(state.results.map(function (r) { return COLS.map(function (c) { return esc(r[c]); }).join(','); })).join('\n') + '\n';
+  }
+  function finish() {
+    show('s-end');
+    var t = $('tbl'); t.innerHTML = '<tr><th>Game</th><th>Version</th><th>Engaging</th><th>Functionality</th><th>Continue</th><th>Time</th></tr>';
+    state.results.forEach(function (r) {
+      var tr = document.createElement('tr');
+      [r.game, 'Version ' + r.position, r.engagement, r.functionality, r.continue_playing, r.play_seconds + ' s'].forEach(function (v) { var td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
+      t.appendChild(tr);
+    });
+  }
+  $('btn-dl').addEventListener('click', function () {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv()], { type: 'text/csv' }));
+    a.download = 'ratings_' + state.pid + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+  });
+  $('btn-copy').addEventListener('click', function () {
+    var txt = csv();
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { $('copy-note').textContent = 'Copied.'; },
+      function () { var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); $('copy-note').textContent = 'Copied.'; } catch (e) {} ta.remove(); });
+  });
+})();
+</script>
+</body>
+</html>

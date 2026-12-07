@@ -1,0 +1,248 @@
+{
+    "name": "Retroban",
+    "short_name": "Retroban",
+    "description": "Retro-styled version of the classic Sokoban game",
+    "categories": ["entertainment"],
+    "id": "https://retroban.607011.org/",
+    "start_url": "/index.html",
+    "display": "standalone",
+    "background_color": "#222222",
+    "theme_color": "#222222",
+    "orientation": "portrait-primary",
+    "screenshots": [
+        {
+            "src": "images/screenshot-wide.webp",
+            "sizes": "2742x2296",
+            "type": "image/webp",
+            "form_factor": "wide",
+            "label": "Screen showing a level of the game"
+          },
+          {
+            "src": "images/screenshot-ios.webp",
+            "sizes": "1179x2556",
+            "type": "image/webp",
+            "platform": "ios",
+            "label": "Screen showing a level of the game"
+          },
+          {
+            "src": "images/screenshot-windows.webp",
+            "sizes": "1156x1635",
+            "type": "image/webp",
+            "platform": "windows",
+            "label": "Screen showing a level of the game"
+          },
+          {
+            "src": "images/screenshot-android.png",
+            "sizes": "1080x2400",
+            "type": "image/png",
+            "platform": "android",
+            "label": "Screen showing a level of the game"
+          }
+    ],
+    "icons": [
+        {
+            "src": "/images/app-icon-1024.png",
+            "type": "image/png",
+            "purpose": "any",
+            "sizes": "1024x1024"
+        },
+        {
+            "src": "/images/app-icon-512.png",
+            "type": "image/png",
+            "purpose": "any",
+            "sizes": "512x512"
+        },
+        {
+            "src": "/images/app-icon-256.png",
+            "type": "image/png",
+            "purpose": "any",
+            "sizes": "256x256"
+        },
+        {
+            "src": "/images/app-icon-167.png",
+            "type": "image/png",
+            "purpose": "any",
+            "sizes": "167x167"
+        },
+        {
+            "src": "/images/app-icon-152.png",
+            "type": "image/png",
+            "purpose": "any",
+            "sizes": "152x152"
+        },
+        {
+            "src": "/images/app-icon-80.png",
+            "type": "image/png",
+            "purpose": "any",
+            "sizes": "80x80"
+        },
+        {
+            "src": "/images/app-icon-58.png",
+            "type": "image/png",
+            "purpose": "any",
+            "sizes": "58x58"
+        },
+        {
+            "src": "/images/app-icon-76.png",
+            "type": "image/png",
+            "purpose": "any",
+            "sizes": "76x76"
+        },
+        {
+            "src": "/images/app-icon-180.png",
+            "type": "image/png",
+            "purpose": "any",
+            "sizes": "180x180"
+        },
+        {
+            "src": "/images/app-icon-120.png",
+            "type": "image/png",
+            "purpose": "any",
+            "sizes": "120x120"
+        },
+        {
+            "src": "/images/app-icon-87.png",
+            "type": "image/png",
+            "purpose": "any",
+            "sizes": "87x87"
+        },
+        {
+            "src": "/images/app-icon-114.png",
+            "type": "image/png",
+            "purpose": "any",
+            "sizes": "114x114"
+        },
+        {
+            "src": "/images/app-icon-256.png",
+            "type": "image/png",
+            "purpose": "any",
+            "sizes": "256x256"
+        },
+        {
+            "src": "/images/app-icon-128.png",
+            "type": "image/png",
+            "purpose": "any",
+            "sizes": "128x128"
+        },
+        {
+            "src": "/images/app-icon-32.png",
+            "type": "image/png",
+            "purpose": "any",
+            "sizes": "32x32"
+        },
+        {
+            "src": "/images/app-icon-16.png",
+            "type": "image/png",
+            "purpose": "any",
+            "sizes": "16x16"
+        },
+        {
+            "src": "/images/app-icon-384.png",
+            "type": "image/png",
+            "purpose": "any",
+            "sizes": "384x384"
+        },
+        {
+            "src": "/images/app-icon-1024.png",
+            "type": "image/png",
+            "purpose": "maskable",
+            "sizes": "1024x1024"
+        },
+        {
+            "src": "/images/app-icon-512.png",
+            "type": "image/png",
+            "purpose": "maskable",
+            "sizes": "512x512"
+        },
+        {
+            "src": "/images/app-icon-256.png",
+            "type": "image/png",
+            "purpose": "any",
+            "sizes": "256x256"
+        },
+        {
+            "src": "/images/app-icon-120.png",
+            "type": "image/png",
+            "purpose": "maskable",
+            "sizes": "120x120"
+        },
+        {
+            "src": "/images/app-icon-167.png",
+            "type": "image/png",
+            "purpose": "maskable",
+            "sizes": "167x167"
+        },
+        {
+            "src": "/images/app-icon-152.png",
+            "type": "image/png",
+            "purpose": "maskable",
+            "sizes": "152x152"
+        },
+        {
+            "src": "/images/app-icon-80.png",
+            "type": "image/png",
+            "purpose": "maskable",
+            "sizes": "80x80"
+        },
+        {
+            "src": "/images/app-icon-58.png",
+            "type": "image/png",
+            "purpose": "maskable",
+            "sizes": "58x58"
+        },
+        {
+            "src": "/images/app-icon-76.png",
+            "type": "image/png",
+            "purpose": "maskable",
+            "sizes": "76x76"
+        },
+        {
+            "src": "/images/app-icon-180.png",
+            "type": "image/png",
+            "purpose": "maskable",
+            "sizes": "180x180"
+        },
+        {
+            "src": "/images/app-icon-87.png",
+            "type": "image/png",
+            "purpose": "maskable",
+            "sizes": "87x87"
+        },
+        {
+            "src": "/images/app-icon-114.png",
+            "type": "image/png",
+            "purpose": "maskable",
+            "sizes": "114x114"
+        },
+        {
+            "src": "/images/app-icon-256.png",
+            "type": "image/png",
+            "purpose": "maskable",
+            "sizes": "256x256"
+        },
+        {
+            "src": "/images/app-icon-128.png",
+            "type": "image/png",
+            "purpose": "maskable",
+            "sizes": "128x128"
+        },
+        {
+            "src": "/images/app-icon-32.png",
+            "type": "image/png",
+            "purpose": "maskable",
+            "sizes": "32x32"
+        },
+        {
+            "src": "/images/app-icon-16.png",
+            "type": "image/png",
+            "purpose": "maskable",
+            "sizes": "16x16"
+        },
+        {
+            "src": "/images/app-icon-384.png",
+            "type": "image/png",
+            "purpose": "maskable",
+            "sizes": "384x384"
+        }
+     ]
+}

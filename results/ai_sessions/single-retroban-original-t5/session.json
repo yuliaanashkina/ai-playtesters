@@ -1,0 +1,16 @@
+{
+  "trial_id": "single-retroban-original-t5",
+  "game": "retroban",
+  "order": [
+    "original"
+  ],
+  "meta": {
+    "provider": "openai",
+    "model": "gpt-4o-mini",
+    "usage": {
+      "input_tokens": 853699,
+      "output_tokens": 419
+    },
+    "seconds": 27.9
+  }
+}

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+.env
+results/ai_sessions/*/*.png
+report/report_draft.md
+report/report.html

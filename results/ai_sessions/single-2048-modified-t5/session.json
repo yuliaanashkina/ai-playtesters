@@ -1,0 +1,16 @@
+{
+  "trial_id": "single-2048-modified-t5",
+  "game": "2048",
+  "order": [
+    "modified"
+  ],
+  "meta": {
+    "provider": "openai",
+    "model": "gpt-4o-mini",
+    "usage": {
+      "input_tokens": 3135885,
+      "output_tokens": 1204
+    },
+    "seconds": 103.8
+  }
+}

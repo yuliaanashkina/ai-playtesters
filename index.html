@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Playtesters - Game Versions</title>
+<style>
+  :root { --bg:#f6f5f1; --card:#fff; --ink:#1d1d1f; --muted:#6b6b70; --line:#e2e0da; --accent:#2f5bea; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141416; --card:#1e1e21; --ink:#ececf0; --muted:#a0a0a8; --line:#33333a; --accent:#6d8cff; } }
+  :root[data-theme="dark"] { --bg:#141416; --card:#1e1e21; --ink:#ececf0; --muted:#a0a0a8; --line:#33333a; --accent:#6d8cff; }
+  body { margin:0; padding:24px 16px; font:15px/1.5 system-ui, sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width:860px; margin:0 auto; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  .muted { color:var(--muted); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin:14px 0; }
+  a { color:var(--accent); }
+  table { width:100%; border-collapse:collapse; }
+  td, th { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+</style>
+</head>
+<body>
+<main>
+  <h1>AI Agents as Playtesters</h1>
+  <p class="muted">Experimenter page: both versions of every game. Participants should use the <a href="study.html">study page</a> instead, which hides which version is which.</p>
+  <div class="card">
+    <table>
+      <tr><th>Game</th><th>Versions</th><th>What the modified version changes</th></tr>
+      <tr><td>Water Sort</td><td><a href="games/water-sort/original/">original</a> · <a href="games/water-sort/modified/">modified</a></td><td>Selected tube is far more obvious (thick yellow outline, tint, pulsing glow).</td></tr>
+      <tr><td>Gem Match</td><td><a href="games/gem-match/original/">original</a> · <a href="games/gem-match/modified/">modified</a></td><td>30 moves per board instead of 20.</td></tr>
+      <tr><td>2048</td><td><a href="games/2048/original/">original</a> · <a href="games/2048/modified/">modified</a></td><td>Clearer numbered instructions with a worked merge example.</td></tr>
+      <tr><td>Retroban</td><td><a href="games/retroban/original/">original</a> · <a href="games/retroban/modified/">modified</a></td><td>Revised instructions with a sprite legend, on the start screen and in Help.</td></tr>
+    </table>
+  </div>
+</main>
+</body>
+</html>

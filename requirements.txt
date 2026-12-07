@@ -1,0 +1,7 @@
+playwright>=1.40
+pillow>=10
+openai>=1.40
+anthropic>=0.40
+pandas>=2.0
+scipy>=1.10
+matplotlib>=3.7

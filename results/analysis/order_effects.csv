@@ -1,0 +1,9 @@
+Game,Played first,n,Original total,Modified total,Δ (mod − orig)
+Water Sort,modified,3,20.67,19.00,-1.67
+Water Sort,original,3,25.33,25.67,+0.33
+Gem Match,modified,3,10.33,10.00,-0.33
+Gem Match,original,3,20.00,16.67,-3.33
+2048,modified,3,26.33,27.00,+0.67
+2048,original,3,24.67,23.33,-1.33
+Retroban (Sokoban),modified,3,12.67,11.67,-1.00
+Retroban (Sokoban),original,3,8.33,12.67,+4.33

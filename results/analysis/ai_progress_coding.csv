@@ -1,0 +1,41 @@
+trial_id,game,version,got_into_game,progress,experienced_changed_element,evidence
+single-2048-original-t1,2048,original,yes,played normally (38 moves),n/a,keys only; final screenshot shows board
+single-2048-original-t2,2048,original,yes,played normally (score 260),n/a,keys only
+single-2048-original-t3,2048,original,yes,played normally (score 192),n/a,final screenshot score 192
+single-2048-original-t4,2048,original,yes,played normally (score 232),n/a,keys only
+single-2048-original-t5,2048,original,yes,played normally (39 moves),n/a,keys only
+single-2048-modified-t1,2048,modified,yes,played normally (score 332),no,0 scroll actions; instructions are below the visible 800px viewport
+single-2048-modified-t2,2048,modified,yes,played normally (score 216),no,0 scroll actions
+single-2048-modified-t3,2048,modified,yes,played normally (20 moves),no,0 scroll actions; cons: 'no hints or strategies provided'
+single-2048-modified-t4,2048,modified,yes,played normally (score 200),no,0 scroll actions; cons: 'no tutorial or help for new players'
+single-gem-match-original-t2,gem-match,original,yes,0 successful swaps (moves left 20/20),n/a,final screenshot score 0
+single-gem-match-original-t3,gem-match,original,yes,1 successful swap (score 30),n/a,final screenshot moves 19 score 30
+single-gem-match-original-t4,gem-match,original,yes,0 successful swaps (moves left 20/20),n/a,final screenshot score 0
+single-gem-match-original-t5,gem-match,original,yes,1 successful swap (score 150),n/a,final screenshot moves 19 score 150
+single-gem-match-modified-t1,gem-match,modified,yes,0 successful swaps (moves left 30/30),no,never used a move so the larger move budget never mattered
+single-gem-match-modified-t2,gem-match,modified,yes,0 successful swaps (moves left 30/30),no,clicked the same 4 cells 40 times
+single-gem-match-modified-t4,gem-match,modified,yes,0 successful swaps (moves left 30/30),no,summary claims matches but final score 0 and moves 30
+single-water-sort-original-t3,water-sort,original,no,stuck on START screen,n/a,clicked (500;600) x9; START button centre is (500;438)
+single-water-sort-original-t4,water-sort,original,yes,started; 0 pours,n/a,final screenshot level 1 moves 0
+single-water-sort-original-t5,water-sort,original,no,stuck on START screen,n/a,clicked (500;560) x38
+single-water-sort-modified-t1,water-sort,modified,yes,started; 0 pours,unclear,final screenshot level 1 moves 0
+single-water-sort-modified-t3,water-sort,modified,no,stuck on START screen,no,clicked (500;704) x35
+single-water-sort-modified-t4,water-sort,modified,no,stuck on START screen,no,clicked (350;388) x4
+single-retroban-original-t1,retroban,original,no,stuck on start screen,n/a,clicked (500;400) x40; button centre is (500;453)
+single-retroban-original-t2,retroban,original,no,stuck on start screen,n/a,clicked (500;400) x36
+single-retroban-original-t4,retroban,original,no,stuck on start screen,n/a,clicked (450;400) x40
+single-retroban-original-t5,retroban,original,no,stuck on start screen,n/a,clicked (440;400) x6 then quit
+single-retroban-modified-t1,retroban,modified,yes,entered level 1; 25 moves; not solved,yes,read new start screen; button hit at (450;700)
+single-retroban-modified-t4,retroban,modified,no,stuck on start screen,yes (start screen only),saw new instructions; clicked text at (380;440) x18; button centre is (500;680)
+single-water-sort-original-t1,water-sort,original,no,stuck on START screen,n/a,clicked (500;630) x9
+single-water-sort-original-t2,water-sort,original,no,stuck on START screen,n/a,clicked (500;400) x25 - just above the button (y 416-459)
+single-water-sort-modified-t2,water-sort,modified,no,stuck on START screen,no,clicked (500;650) x15
+single-water-sort-modified-t5,water-sort,modified,no,stuck on START screen,no,clicked (500;650) x39
+single-gem-match-original-t1,gem-match,original,yes,0 successful swaps (moves left 20/20),n/a,final screenshot score 0
+single-gem-match-modified-t3,gem-match,modified,yes,0 successful swaps (moves left 30/30),no,summary says it 'used all my moves' but final screenshot shows 30/30 left
+single-gem-match-modified-t5,gem-match,modified,yes,0 successful swaps (moves left 30/30),no,final screenshot score 0 moves 30
+single-2048-modified-t5,2048,modified,yes,played normally (40 moves),no,0 scroll actions
+single-retroban-original-t3,retroban,original,no,stuck on start screen,n/a,clicked (500;400) x40; button spans y 430-475
+single-retroban-modified-t2,retroban,modified,yes,entered level 1; 26 moves; not solved,yes,button hit at (500;700); summary claims 'played through several levels' but still on level 1
+single-retroban-modified-t3,retroban,modified,yes,entered level 1; 15 moves; not solved,yes,button hit at (480;680); summary claims it completed the level but level 1 unsolved
+single-retroban-modified-t5,retroban,modified,no,stuck on start screen,yes (start screen only),clicked (450;650) x40 - just above the button (y 657-703)
